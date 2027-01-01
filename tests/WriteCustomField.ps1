@@ -38,6 +38,10 @@ foreach ($script in $scripts) {
             @{ Name = 'empty';  Value = '';      Expected = $initial }
             @{ Name = 'true';   Value = 'true';  Expected = $true }
             @{ Name = 'false';  Value = 'false'; Expected = $false }
+            # These nonempty strings compare equal to '' in PowerShell.
+            @{ Name = 'U+200B'; Value = [string][char]0x200B; Expected = $initial }
+            @{ Name = 'U+00AD'; Value = [string][char]0x00AD; Expected = $initial }
+            @{ Name = 'U+FEFF'; Value = [string][char]0xFEFF; Expected = $initial }
         )
         foreach ($case in $cases) {
             $actual = & $resolve $initial $case.Value
@@ -46,5 +50,5 @@ foreach ($script in $scripts) {
             }
         }
     }
-    Write-Output "$script passed all 8 writeCustomField cases."
+    Write-Output "$script passed all 14 writeCustomField cases."
 }

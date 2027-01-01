@@ -62,7 +62,7 @@ if ($env:serverSuccessHours     -and [int]::TryParse($env:serverSuccessHours,   
 if ($env:workstationSuccessHours -and [int]::TryParse($env:workstationSuccessHours,[ref]$null)) { $WrkStnSuccessHoursInVal  = [int]$env:workstationSuccessHours }
 if ($env:synchThreshold          -and [int]::TryParse($env:synchThreshold,         [ref]$null)) { $SynchThreshold           = [int]$env:synchThreshold }
 if ($env:errorLimit              -and [int]::TryParse($env:errorLimit,             [ref]$null)) { $ErrorLimit               = [int]$env:errorLimit }
-if ($env:writeCustomField) { $WriteCustomField = $env:writeCustomField -ne 'false' }
+if ($null -ne $env:writeCustomField -and $env:writeCustomField -ne '') { $WriteCustomField = $env:writeCustomField -ne 'false' }
 
 $global:failed   = 0
 $global:output   = [System.Collections.Generic.List[string]]::new()
